@@ -1,7 +1,9 @@
 #include "Map.h"
+#include <iostream>
 
-Map::Segment::Segment(SDL_Texture* tex, int deltaSize, int padding, int firstRowSize, int lastRowSize)
+Map::Segment::Segment(Graphics& gfx, SDL_Texture* tex, int deltaSize, int padding, int firstRowSize, int lastRowSize)
 	:
+	gfx(gfx),
 	tex(tex),
 	deltaSize(deltaSize),
 	padding(padding),
@@ -13,14 +15,27 @@ Map::Segment::Segment(SDL_Texture* tex, int deltaSize, int padding, int firstRow
 
 bool Map::Segment::Update()
 {
-	rec = GetNextRect();
+	SDL_Rect next = GetNextRect();
+	if (!IsOutside(next))
+	{
+		rec = next;
+		return true;
+	}
 
 	return false;
 }
 
-void Map::Segment::Draw(Graphics& gfx) const
+void Map::Segment::Draw() const
 {
 	SDL_RenderCopy(gfx.renderer, tex, NULL, &rec);
+}
+
+bool Map::Segment::IsOutside(const SDL_Rect next) const
+{
+	if (next.y > gfx.GetScreenHeight())
+		return true;
+
+	return false;
 }
 
 SDL_Rect Map::Segment::GetNextRect()
@@ -40,8 +55,9 @@ void Map::Segment::Init()
 	rec = { 800 / 2 - (int)(firstRowSize * padding / 2), 0,
 		firstRowSize, firstRowSize };
 }
-Map::Map(SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column)
+Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column)
 	:
+	gfx(gfx),
 	texture(tex),
 	firstRowSize(firstRowSize),
 	lastRowSize(lastRowSize)
@@ -54,23 +70,32 @@ Map::Map(SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int col
 	else if (column == 2) padding = 1;
 	else if (column == 3) padding = -1;
 
-	segments.emplace_back(tex, deltaSize, padding, firstRowSize, lastRowSize);
+	segments.emplace_back(gfx, tex, deltaSize, padding, firstRowSize, lastRowSize);
 }
 
 void Map::Update()
 {
-	for (auto& e : segments)
+	bool isInside = true;
+	if (isInside)
 	{
-		e.Update();
+		for (auto& e : segments)
+		{
+			isInside = e.Update() && isInside;
+			if (!isInside)
+				goto panic; // I'm such a naughty boy
+		}
+		std::cerr << "New Segment\n";
+		segments.emplace_back(gfx, texture, deltaSize, padding, firstRowSize, lastRowSize);
 	}
-	segments.emplace_back(texture, deltaSize, padding, firstRowSize, lastRowSize);
+panic:
+	{}
 }
 
-void Map::Draw(Graphics& gfx) const
+void Map::Draw() const
 {
 	for (auto& e : segments)
 	{
-		e.Draw(gfx);
+		e.Draw();
 	}
 }
 

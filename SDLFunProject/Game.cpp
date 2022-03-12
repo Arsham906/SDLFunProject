@@ -58,9 +58,9 @@ void Game::Render()
 	//SDL_RenderPresent(gRenderer);
 	// SDL_SetRenderDrawColor(gfx.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
 	SDL_RenderClear(gfx.renderer);
-	map.Draw(gfx);
-	map1.Draw(gfx);
-	map2.Draw(gfx);
+	map.Draw();
+	map1.Draw();
+	map2.Draw();
 	ball.Draw();
 	SDL_RenderPresent(gfx.renderer);
 }

@@ -18,7 +18,7 @@ int main(int argc, char** argv)
 	// SDL_RenderClear(gfx->renderer);
 
 	static constexpr int fps = 32;
-	static constexpr int delay = 10000 / 32;
+	static constexpr int delay = 1000 / 32;
 	int startFrame;
 	int deltaTime;
 

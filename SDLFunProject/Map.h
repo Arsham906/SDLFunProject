@@ -9,16 +9,18 @@ private:
 	class Segment
 	{
 	public:
-		Segment(SDL_Texture* tex, int deltaSize, int padding, int firstRowSize, int lastRowSize);
+		Segment(Graphics& gfx, SDL_Texture* tex, int deltaSize, int padding, int firstRowSize, int lastRowSize);
 
 		bool Update();
-		void Draw(Graphics& gfx) const;
+		void Draw() const;
+		bool IsOutside(const SDL_Rect next) const;
 		SDL_Rect GetNextRect();
 
 	private:
 		void Init();
 
 	private:
+		Graphics& gfx;
 		SDL_Rect rec;
 		SDL_Texture* tex;
 		// const int& firstRowSize = Map::firstRowSize;
@@ -31,15 +33,16 @@ private:
 	};
 
 public:
-	Map(SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column);
+	Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column);
 	~Map();
 
 	void Update();
-	void Draw(Graphics& gfx) const;
+	void Draw() const;
 
 private:
 
 private:
+	Graphics& gfx;
 	SDL_Texture* texture;
 	std::vector<Segment> segments;
 	int firstRowSize;
