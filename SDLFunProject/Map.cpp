@@ -55,12 +55,13 @@ void Map::Segment::Init()
 	rec = { 800 / 2 - (int)(firstRowSize * padding / 2), 0,
 		firstRowSize, firstRowSize };
 }
-Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column)
+Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column, bool trackOn)
 	:
 	gfx(gfx),
 	texture(tex),
 	firstRowSize(firstRowSize),
-	lastRowSize(lastRowSize)
+	lastRowSize(lastRowSize),
+	trackOn(trackOn)
 {
 	// construct deltaSize
 	deltaSize = (lastRowSize - firstRowSize) / nRows;
@@ -76,7 +77,7 @@ Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int
 void Map::Update()
 {
 	bool isInside = true;
-	if (isInside)
+	if (isInside && trackOn)
 	{
 		for (auto& e : segments)
 		{
@@ -87,16 +88,24 @@ void Map::Update()
 		std::cerr << "New Segment\n";
 		segments.emplace_back(gfx, texture, deltaSize, padding, firstRowSize, lastRowSize);
 	}
+	else
+		segments[0].Update();
+
 panic:
 	{}
 }
 
 void Map::Draw() const
 {
-	for (auto& e : segments)
+	if (trackOn)
 	{
-		e.Draw();
+		for (auto& e : segments)
+		{
+			e.Draw();
+		}
 	}
+	else
+		segments[0].Draw();
 }
 
 Map::~Map()

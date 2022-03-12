@@ -33,7 +33,7 @@ private:
 	};
 
 public:
-	Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column);
+	Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column, bool trackOn);
 	~Map();
 
 	void Update();
@@ -49,4 +49,5 @@ private:
 	int lastRowSize;
 	int deltaSize;
 	int padding;
+	bool trackOn = true;
 };
