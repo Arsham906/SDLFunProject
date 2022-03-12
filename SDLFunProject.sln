@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32002.261
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SDLFunProject", "SDLFunProject\SDLFunProject.vcxproj", "{F693B727-C7F1-44DA-987D-4F0A601EFFBB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Debug|x64.ActiveCfg = Debug|x64
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Debug|x64.Build.0 = Debug|x64
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Debug|x86.ActiveCfg = Debug|Win32
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Debug|x86.Build.0 = Debug|Win32
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Release|x64.ActiveCfg = Release|x64
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Release|x64.Build.0 = Release|x64
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Release|x86.ActiveCfg = Release|Win32
+		{F693B727-C7F1-44DA-987D-4F0A601EFFBB}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4594E4BD-1E87-4C0C-8F61-85C3C86AFB90}
+	EndGlobalSection
+EndGlobal
