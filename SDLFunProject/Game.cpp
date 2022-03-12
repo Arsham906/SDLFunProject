@@ -39,9 +39,19 @@ void Game::PollEvents(const SDL_Event& event)
 
 void Game::Update()
 {
-	map.Update();
-	map1.Update();
-	map2.Update();
+	if (ft >= dt)
+	{
+		++frameCounter;
+		ft = 0;
+		map.Update();
+		map1.Update();
+		map2.Update();
+	}
+	else
+	{
+		ft += frameTimeSpeed;
+	}
+
 	ball.Update();
 	ball.DoVerticalLimit();
 }

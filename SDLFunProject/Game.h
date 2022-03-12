@@ -20,7 +20,11 @@ private:
 	Graphics& gfx;
 	Ball ball;
 	bool closed = false;
-	Map map = {gfx, gfx.LoadTexture("image/rect.png"), 10, 50, 5, 1, true };
-	Map map1 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 50, 5, 2, true };
-	Map map2 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 50, 5, 3, false };
+	Map map = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 1, true };
+	Map map1 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 2, true };
+	Map map2 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 3, false };
+	static constexpr int dt = 10;
+	static constexpr int frameTimeSpeed = 1;
+	int ft = 0;
+	int frameCounter = 0;
 };
