@@ -1,7 +1,7 @@
-#include "Map.h"
+#include "ScreenWrapper.h"
 #include <iostream>
 
-Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column)
+ScreenWrapper::ScreenWrapper(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int nRows, int column)
 	:
 	gfx(gfx),
 	tex(tex),
@@ -18,12 +18,12 @@ Map::Map(Graphics& gfx, SDL_Texture* tex, int firstRowSize, int lastRowSize, int
 	Init();
 }
 
-Map::~Map()
+ScreenWrapper::~ScreenWrapper()
 {
 	SDL_DestroyTexture(tex);
 }
 
-bool Map::Update()
+bool ScreenWrapper::Update()
 {
 	SDL_Rect next = GetNextRect();
 	if (!IsOutside(next))
@@ -35,12 +35,12 @@ bool Map::Update()
 	return false;
 }
 
-void Map::Draw() const
+void ScreenWrapper::Draw() const
 {
 	SDL_RenderCopy(gfx.renderer, tex, NULL, &rec);
 }
 
-bool Map::IsOutside(const SDL_Rect next) const
+bool ScreenWrapper::IsOutside(const SDL_Rect next) const
 {
 	if (next.y > gfx.GetScreenHeight())
 		return true;
@@ -48,7 +48,7 @@ bool Map::IsOutside(const SDL_Rect next) const
 	return false;
 }
 
-SDL_Rect Map::GetNextRect()
+SDL_Rect ScreenWrapper::GetNextRect()
 {
 	SDL_Rect next = rec;
 
@@ -60,7 +60,7 @@ SDL_Rect Map::GetNextRect()
 	return next;
 }
 
-void Map::Init()
+void ScreenWrapper::Init()
 {
 	rec = { 800 / 2 - (int)(firstRowSize * padding / 2), 0,
 		firstRowSize, firstRowSize };

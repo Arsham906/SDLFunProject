@@ -43,9 +43,9 @@ void Game::Update()
 	{
 		++frameCounter;
 		ft = 0;
-		map.Update();
-		map1.Update();
-		map2.Update();
+		sw.Update();
+		sw1.Update();
+		sw2.Update();
 	}
 	else
 	{
@@ -68,9 +68,9 @@ void Game::Render()
 	//SDL_RenderPresent(gRenderer);
 	// SDL_SetRenderDrawColor(gfx.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
 	SDL_RenderClear(gfx.renderer);
-	map.Draw();
-	map1.Draw();
-	map2.Draw();
+	sw.Draw();
+	sw1.Draw();
+	sw2.Draw();
 	ball.Draw();
 	SDL_RenderPresent(gfx.renderer);
 }
