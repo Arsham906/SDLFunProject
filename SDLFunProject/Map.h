@@ -27,7 +27,6 @@ private:
 		int padding;
 		int firstRowSize;
 		int lastRowSize;
-		bool firstTime = true;
 		// const int& column = Map::column;
 	};
 

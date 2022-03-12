@@ -8,17 +8,12 @@ Map::Segment::Segment(SDL_Texture* tex, int deltaSize, int padding, int firstRow
 	firstRowSize(firstRowSize),
 	lastRowSize(lastRowSize)
 {
-	rec = {};
+	Init();
 }
 
 bool Map::Segment::Update()
 {
-	if (firstTime)
-	{
-		firstTime = false;
-		Init();
-	}
-	else rec = GetNextRect();
+	rec = GetNextRect();
 
 	return false;
 }
