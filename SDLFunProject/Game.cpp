@@ -43,9 +43,10 @@ void Game::Update()
 	{
 		++frameCounter;
 		ft = 0;
-		sw.Update();
-		sw1.Update();
-		sw2.Update();
+		mp.Update();
+		// sw.Update();
+		// sw1.Update();
+		// sw2.Update();
 	}
 	else
 	{
@@ -68,9 +69,10 @@ void Game::Render()
 	//SDL_RenderPresent(gRenderer);
 	// SDL_SetRenderDrawColor(gfx.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
 	SDL_RenderClear(gfx.renderer);
-	sw.Draw();
-	sw1.Draw();
-	sw2.Draw();
+	// sw.Draw();
+	// sw1.Draw();
+	// sw2.Draw();
+	mp.Draw();
 	ball.Draw();
 	SDL_RenderPresent(gfx.renderer);
 }

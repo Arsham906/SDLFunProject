@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ScreenWrapper.h"
+#include "ScreenBrick.h"
 #include <random>
 #include <vector>
 
@@ -10,8 +11,8 @@ private:
 	enum class Status
 	{
 		Normal,
-		Empty,
 		Obstacle,
+		Empty,
 		Count
 	};
 
@@ -23,7 +24,7 @@ public:
 	void Draw() const;
 
 private:
-	// void Spam(const Status& status);
+	void Spam(const Status& status);
 	Status ChooseStatus();
 
 private:
@@ -32,6 +33,8 @@ private:
 	std::random_device rd;
 	std::mt19937 rng;
 	Status status = Status::Normal;
+	std::vector<ScreenBrick> bricks;
+	std::vector<Status> statuses;
 	int peaceRows;
 	float* chances = new float[(int)Status::Count];
 };

@@ -54,7 +54,7 @@ int main(int argc, char** argv)
 
 	while (true)
 	{
-		sb.GetNextRect();
+		sb.Move();
 		rec = sb.GetCurrentRect();
 		SDL_SetRenderDrawColor(gfx->renderer, 0xff, 0xff, 0xff, 0xff);
 		SDL_RenderClear(gfx->renderer);

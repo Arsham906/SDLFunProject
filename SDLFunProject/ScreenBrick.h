@@ -13,10 +13,10 @@ public:
 
 	SDL_Rect GetCurrentRect() const { return rec; };
 
-	void move()
+	void Move()
 	{
 		rec.y += rec.h;
-		rec.x -= deltaSize * padding / 2;
+		rec.x -= deltaSize * padding / 2 - adjustVal;
 		rec.w += deltaSize;
 		rec.h += deltaSize;
 	}
@@ -33,7 +33,11 @@ private:
 	int GetPadding(int column)
 	{
 		int padding = 0;
-		if (column == 1) padding = 3;
+		if (column == 1)
+		{
+			padding = 3;
+			adjustVal = 1;
+		}
 		else if (column == 2) padding = 1;
 		else if (column == 3) padding = -1;
 		return padding;
@@ -42,7 +46,7 @@ private:
 	SDL_Rect GetRect(int padding)
 	{
 		SDL_Rect rec;
-		rec = { 800 / 2 - (int)(firstRowSize * padding / 2), 0,
+		rec = { 800 / 2 - (int)(firstRowSize * padding / 2) + adjustVal, 0,
 			firstRowSize, firstRowSize };
 		return rec;
 	}
@@ -54,4 +58,5 @@ public:
 	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;
 	SDL_Rect rec;
 	int padding;
+	int adjustVal = 0;
 };
