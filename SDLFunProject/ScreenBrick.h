@@ -13,14 +13,20 @@ public:
 
 	SDL_Rect GetCurrentRect() const { return rec; };
 
-	SDL_Rect operator++()
+	void move()
 	{
 		rec.y += rec.h;
 		rec.x -= deltaSize * padding / 2;
 		rec.w += deltaSize;
 		rec.h += deltaSize;
+	}
 
-		return rec;
+	void operator++()
+	{
+		rec.y += rec.h;
+		rec.x -= deltaSize * padding / 2;
+		rec.w += deltaSize;
+		rec.h += deltaSize;
 	}
 
 private:
@@ -43,11 +49,9 @@ private:
 
 public:
 	static constexpr int firstRowSize = 10;
-	static constexpr int lastRowSize = 50;
+	static constexpr int lastRowSize = 500;
 	static constexpr int nRows = 50;
-	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;;
-
-private:
+	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;
 	SDL_Rect rec;
 	int padding;
 };
