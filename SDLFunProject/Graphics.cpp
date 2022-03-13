@@ -59,12 +59,12 @@ bool Graphics::DrawFilledRect(const SDL_Rect& rect, Color& c) const
 	return result == 0;
 }
 
-bool Graphics::DrawRect(const SDL_Rect& filledRect, const SDL_Rect& OutLine, Color& c) const
+bool Graphics::DrawRect(const SDL_Rect& filledRect, Color& filleC, const SDL_Rect& OutLine, Color& outC) const
 {
 	int result1;
 	int result2;
-	result1 = DrawFilledRect(filledRect, c);
-	result2 = DrawOutlinedRect(OutLine, c);
+	result1 = DrawFilledRect(filledRect, filleC);
+	result2 = DrawOutlinedRect(OutLine, outC);
 
 	return result1 == result2 == 0;
 }

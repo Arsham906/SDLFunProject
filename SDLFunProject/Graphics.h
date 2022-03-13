@@ -15,7 +15,7 @@ public:
 	bool IsInitialized() const { return initialized; };
 	bool DrawOutlinedRect(const SDL_Rect& rect, Color& c) const;
 	bool DrawFilledRect(const SDL_Rect& rect, Color& c) const;
-	bool DrawRect(const SDL_Rect& filledRect, const SDL_Rect& OutLine, Color& c) const;
+	bool DrawRect(const SDL_Rect& filledRect, Color& filleC, const SDL_Rect& OutLine, Color& outC) const;
 	int GetScreenWidth() const { return width; };
 	int GetScreenHeight() const { return height; };
 
