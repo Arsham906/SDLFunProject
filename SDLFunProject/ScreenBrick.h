@@ -1,0 +1,53 @@
+#pragma once
+
+#include "Graphics.h"
+
+class ScreenBrick
+{
+public:
+	ScreenBrick(int column)
+	{
+		padding = GetPadding(column);
+		rec = GetRect(padding);
+	}
+
+	SDL_Rect GetCurrentRect() const { return rec; };
+
+	SDL_Rect operator++()
+	{
+		rec.y += rec.h;
+		rec.x -= deltaSize * padding / 2;
+		rec.w += deltaSize;
+		rec.h += deltaSize;
+
+		return rec;
+	}
+
+private:
+	int GetPadding(int column)
+	{
+		int padding = 0;
+		if (column == 1) padding = 3;
+		else if (column == 2) padding = 1;
+		else if (column == 3) padding = -1;
+		return padding;
+	}
+
+	SDL_Rect GetRect(int padding)
+	{
+		SDL_Rect rec;
+		rec = { 800 / 2 - (int)(firstRowSize * padding / 2), 0,
+			firstRowSize, firstRowSize };
+		return rec;
+	}
+
+public:
+	static constexpr int firstRowSize = 10;
+	static constexpr int lastRowSize = 50;
+	static constexpr int nRows = 50;
+	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;;
+
+private:
+	SDL_Rect rec;
+	int padding;
+};

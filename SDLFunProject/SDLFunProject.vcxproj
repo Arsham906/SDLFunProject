@@ -169,6 +169,7 @@
     <ClInclude Include="Map.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Graphics.h" />
+    <ClInclude Include="ScreenBrick.h" />
     <ClInclude Include="ScreenWrapper.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
