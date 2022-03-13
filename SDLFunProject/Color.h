@@ -6,11 +6,13 @@ struct Color
 {
 public:
 	Color(const Uint8& r, const Uint8& g, const Uint8& b, const Uint8& a);
+	/*Color(const Color& color);
+	Color operator=(const Color& color);*/
 
-	const Uint8 r;
-	const Uint8 g;
-	const Uint8 b;
-	const Uint8 a;
+	Uint8 r;
+	Uint8 g;
+	Uint8 b;
+	Uint8 a;
 };
 
 namespace Colors
