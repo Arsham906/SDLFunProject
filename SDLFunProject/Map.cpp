@@ -1,10 +1,11 @@
 #include "Map.h"
+#include <time.h>
 
 Map::Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows)
     :
     gfx(gfx),
     peaceRows(peaceRows),
-    rng(rd)
+    rng(rd())
 {
     for (int i = 0; i < 3; ++i)
     {
@@ -28,12 +29,12 @@ void Map::Update()
     if (peaceRows > 0)
     {
         --peaceRows;
-        Spam(status);
+        //Spam(status);
     }
     else
     {
         status = ChooseStatus();
-        Spam(status);
+        //Spam(status);
     }
 }
 
@@ -46,18 +47,18 @@ void Map::Draw() const
     }
 }
 
-Map::Status Map::ChooseStatus() const
+Map::Status Map::ChooseStatus()
 {
-    std::uniform_real_distribution<float> urd(0.1, 9);
-    float ran = urd(rng);
+    std::uniform_real_distribution<float> urd(0.1f, 9.0f);
+    auto ran = urd(rng);
     
     for (int i = 0; i < (int)Status::Count; ++i)
     {
         ran -= chances[i];
         if (ran <= 0)
-            return statusVec[i];
+            return Status(i);
     }
 
     // won't happen
-    //return Status();
+    return Status();
 }

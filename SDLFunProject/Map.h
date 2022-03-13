@@ -23,8 +23,8 @@ public:
 	void Draw() const;
 
 private:
-	void Spam(const Status& status);
-	Status ChooseStatus() const;
+	// void Spam(const Status& status);
+	Status ChooseStatus();
 
 private:
 	Graphics& gfx;
@@ -32,7 +32,6 @@ private:
 	std::random_device rd;
 	std::mt19937 rng;
 	Status status = Status::Normal;
-	std::vector<Status> statusVec = { Status::Normal, Status::Empty, Status::Obstacle };
 	int peaceRows;
 	float* chances = new float[(int)Status::Count];
 };
