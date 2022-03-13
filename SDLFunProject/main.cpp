@@ -1,5 +1,7 @@
 #include "Game.h"
 #include "Graphics.h"
+#include <iostream>
+#include "ScreenBrick.h"
 
 // don't try this at home
 Graphics* gfx;
@@ -39,6 +41,45 @@ int main(int argc, char** argv)
 			SDL_Delay(delay - deltaTime);
 		}
 	}
+
+
+	/*Color fc = Colors::LightGrayishGreen;
+	Color oc = Colors::DarkGrayishGreen;
+
+	ScreenBrick sb = ScreenBrick(2);
+	SDL_Rect rec = sb.GetCurrentRect();
+
+	SDL_SetRenderDrawColor(gfx->renderer, 0xff, 0xff, 0xff, 0xff);
+	SDL_RenderClear(gfx->renderer);
+
+	while (true)
+	{
+		sb.GetNextRect();
+		rec = sb.GetCurrentRect();
+		SDL_SetRenderDrawColor(gfx->renderer, 0xff, 0xff, 0xff, 0xff);
+		SDL_RenderClear(gfx->renderer);
+
+		SDL_SetRenderDrawColor(gfx->renderer, fc.r, fc.g, fc.b, fc.a);
+		SDL_RenderFillRect(gfx->renderer, &rec);
+
+
+		SDL_SetRenderDrawColor(gfx->renderer, oc.r, oc.g, oc.b, oc.a);
+		SDL_RenderDrawRect(gfx->renderer, &rec);
+
+		SDL_RenderPresent(gfx->renderer);
+		SDL_Delay(1000);
+	}*/
+
+	// SDL_SetRenderDrawColor(gfx->renderer, fc.r, fc.g, fc.b, fc.a);
+	// SDL_RenderFillRect(gfx->renderer, &rec);
+	// 
+	// 
+	// SDL_SetRenderDrawColor(gfx->renderer, oc.r, oc.g, oc.b, oc.a);
+	// SDL_RenderDrawRect(gfx->renderer, &rec);
+	// 
+	// SDL_RenderPresent(gfx->renderer);
+
+	std::cin.get();
 
 	delete gfx;
 	delete game;
