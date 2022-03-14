@@ -28,6 +28,13 @@ public:
 		return temp;
 	}
 
+	bool IsOutside(Graphics& gfx)
+	{
+		if (this->GetCurrentRect().y >= gfx.GetScreenHeight())
+			return true;
+		return false;
+	}
+
 	void MoveDown()
 	{
 		rec.y += rec.h;
@@ -68,7 +75,7 @@ private:
 	SDL_Rect GetRect(int padding)
 	{
 		SDL_Rect rec;
-		rec = { 800 / 2 - (int)(firstRowSize * padding / 2) + adjustVal, 0,
+		rec = { 600 / 2 - (int)(firstRowSize * padding / 2) + adjustVal, 0,
 			firstRowSize, firstRowSize };
 		return rec;
 	}
