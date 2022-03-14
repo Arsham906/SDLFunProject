@@ -56,6 +56,8 @@ public:
 	static constexpr int lastRowSize = 500;
 	static constexpr int nRows = 50;
 	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;
+
+private:
 	SDL_Rect rec;
 	int padding;
 	int adjustVal = 0;
