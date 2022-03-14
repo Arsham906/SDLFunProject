@@ -2,6 +2,7 @@
 
 #include "Graphics.h"
 #include <vector>
+#include "ScreenBrick.h"
 
 class Ball
 {
@@ -21,9 +22,11 @@ public:
 private:
 	Graphics& gfx;
 	SDL_Texture* ball;
+	ScreenBrick brick;
 	bool alive = true;
-	static constexpr int width = 64;
-	static constexpr int height = 64;
+	static constexpr int row = 11;
+	int width;
+	int height;
 	int x;
 	int y;
 	std::pair<int, int> vel = { 0, 0 };

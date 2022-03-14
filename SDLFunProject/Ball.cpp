@@ -3,8 +3,11 @@
 Ball::Ball(Graphics& gfx)
 	:
 	gfx(gfx),
-	x(800 / 2 - width / 2),
-	y(600 - height - 50)
+	brick(2, row),
+	x(brick.GetCurrentRect().x + 8),
+	y(brick.GetCurrentRect().y),
+	width(brick.GetCurrentRect().w - 20),
+	height(brick.GetCurrentRect().h - 20)
 {
 }
 
@@ -21,13 +24,15 @@ bool Ball::Load(const char* filename)
 
 void Ball::DoVerticalLimit()
 {
-	if (y < 436)
+	int yTop = brick.GetBrickAt(2, row - 1).GetCurrentRect().y;
+	int yBottom = brick.GetBrickAt(2, row).GetCurrentRect().y;
+	if (y < yTop)
 	{
-		y += 436 - y;
+		y += yTop - y;
 	}
-	else if (y > 486)
+	else if (y > yBottom)
 	{
-		y -= y - 486;
+		y -= y - yBottom;
 	}
 }
 
@@ -59,6 +64,9 @@ void Ball::PollEvents(const SDL_Event& event)
 		vel.first = 0;
 		vel.first += 1;
 		break;
+	case SDLK_SPACE:
+		vel.first = 0;
+		vel.second = 0;
 
 	default:
 		break;
