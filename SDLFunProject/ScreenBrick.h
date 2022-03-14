@@ -10,15 +10,37 @@ public:
 		padding = GetPadding(column);
 		rec = GetRect(padding);
 	}
+	ScreenBrick(int column, int row)
+	{
+		*this = GetBrickAt(column, row);
+	}
 
 	SDL_Rect GetCurrentRect() const { return rec; };
 
-	void Move()
+	ScreenBrick GetBrickAt(int column, int row)
+	{
+		ScreenBrick temp = ScreenBrick(column);
+
+		for (int i = 0; i < row; ++i)
+		{
+			temp.MoveDown();
+		}
+		return temp;
+	}
+
+	void MoveDown()
 	{
 		rec.y += rec.h;
 		rec.x -= deltaSize * padding / 2 - adjustVal;
 		rec.w += deltaSize;
 		rec.h += deltaSize;
+	}
+	void MoveUp()
+	{
+		rec.y -= rec.h - deltaSize;
+		rec.x += deltaSize * padding / 2 - adjustVal;
+		rec.w -= deltaSize;
+		rec.h -= deltaSize;
 	}
 
 	void operator++()
@@ -54,6 +76,7 @@ private:
 public:
 	static constexpr int firstRowSize = 10;
 	static constexpr int lastRowSize = 500;
+	// 10 rows visible
 	static constexpr int nRows = 50;
 	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;
 
