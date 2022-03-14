@@ -9,7 +9,7 @@ Game* game;
 
 int main(int argc, char** argv)
 {
-	gfx = new Graphics("Test", 800, 600,
+	gfx = new Graphics("Test", 600, 800,
 		SDL_WINDOW_SHOWN|SDL_WINDOW_RESIZABLE, SDL_RENDERER_ACCELERATED, IMG_INIT_PNG);
 	game = new Game(*gfx);
 
@@ -28,7 +28,7 @@ int main(int argc, char** argv)
 	{
 		startFrame = SDL_GetTicks();
 
-		while (SDL_PollEvent(&event))
+		if (SDL_PollEvent(&event))
 		{
 			game->PollEvents(event);
 		}

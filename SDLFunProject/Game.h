@@ -24,7 +24,7 @@ private:
 	// ScreenWrapper sw = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 1};
 	// ScreenWrapper sw1 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 2};
 	// ScreenWrapper sw2 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 3};
-	Map mp = Map(gfx, std::vector{ "image/rect.png" , "image/obstacle.png" , "image/rect.png" }, 10);
+	Map mp = Map(gfx, std::vector{ "image/rect.png" , "image/obstacle2.png"}, 1);
 	static constexpr int dt = 10;
 	static constexpr int frameTimeSpeed = 1;
 	int ft = 0;

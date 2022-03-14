@@ -38,9 +38,21 @@ void Map::Update()
     
     Spam(status);
 
+    bool isTerminated = false;
     for (auto& e : bricks)
     {
-        e.Move();
+        e.MoveDown();
+
+        if (e.IsOutside(gfx))
+        {
+            isTerminated = true;
+        }
+    }
+    if (isTerminated)
+    {
+        bricks.erase(bricks.cbegin(), bricks.cbegin() + 3);
+        statuses.erase(statuses.cbegin(), statuses.cbegin() + 3);
+        isTerminated = false;
     }
 }
 
