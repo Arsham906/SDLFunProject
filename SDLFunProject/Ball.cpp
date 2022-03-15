@@ -49,6 +49,11 @@ void Ball::DoVerticalLimit()
 {
 	int yTop = brick.GetBrickAt(2, row - 1).GetCurrentRect().y;
 	int yBottom = brick.GetBrickAt(2, row).GetCurrentRect().y;
+	int maxHeight = brick.GetBrickAt(2, row).GetCurrentRect().h - 20;
+	int minHeight = brick.GetBrickAt(2, row - 1).GetCurrentRect().h - 20;
+	int maxWidth = brick.GetBrickAt(2, row).GetCurrentRect().h - 20;
+	int minWidth = brick.GetBrickAt(2, row - 1).GetCurrentRect().h - 20;
+
 	if (y < yTop)
 	{
 		y += yTop - y;
@@ -57,16 +62,27 @@ void Ball::DoVerticalLimit()
 	{
 		y -= y - yBottom;
 	}
+
+	if (height < minHeight || width < minWidth)
+	{
+		height += minHeight - height;
+		width += minWidth - width;
+	}
+	else if (height > maxHeight || width > maxWidth)
+	{
+		height -= height - maxHeight;
+		width -= width - maxWidth;
+	}
 }
 
 void Ball::DoMapCollision(Map& map)
 {
 	const int cx = x + width / 2;
 	const int cy = y + height / 2;
-	const int cWidth = 50;
-	const int cHeight = 50;
+	const int cWidth = width - 20;
+	const int cHeight = height - 20;
 	ScreenBrick temp;
-	temp = map.InWichBrick(cx, cy, cWidth, cHeight);
+	temp = map.InCenterOfWichBrick(cx, cy, cWidth, cHeight);
 	if (map.IsInBrick())
 	{
 		status = map.StatusOf(temp.row, temp.column);
@@ -76,29 +92,96 @@ void Ball::DoMapCollision(Map& map)
 			std::cerr << "obstacle, column:" << temp.column << "row: " << temp.row << "\n";
 		else
 			std::cerr << "normal, column:" << temp.column << "row: " << temp.row << "\n";
+		lastColumn = temp.column;
+		lastRow = temp.row;
 	}
 	else if (!map.IsInMap())
 	{
-		status = Map::Status::Empty;
+		status = Map::Status::Outside;
 		alive = false;
 	}
 }
 
-void Ball::Update(Map& map)
+void Ball::Update(Map& mp)
 {
-	DoMapCollision(map);
 	if (status != Map::Status::Normal)
 	{
 		alive = false;
 	}
 
-	if (status == Map::Status::Empty)
-		Mix_PlayChannel(-1, fChunk, 0);
-	else if (status == Map::Status::Obstacle)
-		Mix_PlayChannel(-1, oChunk, 0);
+	if (!playedSoundfx && !alive)
+	{
+		if (status == Map::Status::Empty || status == Map::Status::Outside)
+		{
+			Mix_PlayChannel(-1, fChunk, 0);
+			falling = true;
+		}
+		else if (status == Map::Status::Obstacle)
+			Mix_PlayChannel(-1, oChunk, 0);
+		playedSoundfx = true;
+	}
 
-	x += vel.first * speed;
-	y += vel.second * speed;
+	if (alive)
+	{
+		x += vel.first * speed;
+		y += vel.second * speed;
+		// vel.first = 0;
+		// vel.second = 0;
+		height += vel.second;
+		width += vel.second;
+		// if (lastRow == row - 1 && !inTopRow)
+		// {
+		// 	inTopRow = true;
+		// 	x += 20;
+		// 	y += 20;
+		// 	width -= 20;
+		// 	height -= 20;
+		// }
+		// else if (lastRow == row && inTopRow)
+		// {
+		// 	x -= 20;
+		// 	y -= 20;
+		// 	width += 20;
+		// 	height += 20;
+		// 	inTopRow = false;
+		// }
+	}
+	else if (falling && !fallen)
+	{
+		if (status == Map::Status::Outside)
+		{
+			if (lastColumn == 1)
+			{
+				width -= 5;
+				height -= 5;
+				if (width <= 0 && height <= 0)
+				{
+					fallen = true;
+					falling = false;
+				}
+				std::cerr << "hey\n";
+			}
+			else if (lastColumn == 3)
+			{
+				x += 5;
+				width -= 5;
+				height -= 5;
+				if (width <= 0 && height <= 0)
+				{
+					fallen = true;
+					falling = false;
+				}
+				std::cerr << "hoy\n";
+			}
+		}
+		else
+		{
+			x += 2;
+			y += 2;
+			width -= 5;
+			height -= 5;
+		}
+	}
 	// I might need to cahnge the ball brick's row & column but now it's fine
 	// by the way this method does not work. try harder...
 	//brick.row += vel.second;

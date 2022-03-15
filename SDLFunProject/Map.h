@@ -13,6 +13,7 @@ public:
 		Normal,
 		Obstacle,
 		Empty,
+		Outside,
 		Count
 	};
 
@@ -24,6 +25,7 @@ public:
 	void Update();
 	void Draw() const;
 	Status StatusOf(int row, int column) const;
+	ScreenBrick InCenterOfWichBrick(int x, int y, int width, int height);
 	ScreenBrick InWichBrick(int x, int y, int width, int height);
 	bool IsInBrick() const { return inBrick; };
 	bool IsInMap() const { return inMap; };

@@ -112,7 +112,7 @@ Map::Status Map::StatusOf(int row, int column) const
     return Status::Normal;
 }
 
-ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
+ScreenBrick Map::InCenterOfWichBrick(int x, int y, int width, int height)
 {
     if (bricks.size() > 30)
     {
@@ -130,6 +130,25 @@ ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
                 inNBricks += bricks[i].IsInBrickCenter(x, y, 0, 0);
         }
         inNBricks >= 1 ? inMap = true : inMap = false;
+    }
+    inBrick = false;
+    return NULL;
+}
+
+ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
+{
+    if (bricks.size() > 30)
+    {
+        bool result = false;
+        for (int i = 0; i < 9; ++i)
+        {
+            result = bricks[i].IsInBrick(x, y, width, height);
+            if (result)
+            {
+                inBrick = true;
+                return bricks[i];
+            }
+        }
     }
     inBrick = false;
     return NULL;

@@ -95,8 +95,9 @@ void Game::Update()
 			}
 		}
 
-		ball.Update(mp);
 		ball.DoVerticalLimit();
+		ball.DoMapCollision(mp);
+
 		if (Mix_PlayingMusic() == 0)
 		{
 			LoadeMusic();
@@ -107,6 +108,7 @@ void Game::Update()
 	{
 		Mix_HaltMusic();
 	}
+	ball.Update(mp);
 }
 
 void Game::Render()

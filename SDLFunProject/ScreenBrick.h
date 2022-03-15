@@ -60,9 +60,21 @@ public:
 		// 	in_column = column;			
 		// 	return true;
 		// }
-		bool result = x > left && x < right&&
-			y > top && y < bottom;
+		bool result = x >= left && x <= right&&
+			y >= top && y <= bottom;
 		return result;
+	}
+
+	bool IsInBrick(int x, int y, int width, int height) const
+	{
+		const int bBottom = rec.y + rec.h;
+		const int bRight = rec.x + rec.w;
+		
+		const int rBottom = y + height;
+		const int rRight = x + width;
+
+		return x >= rec.x && rRight <= bRight &&
+			y >= rec.y && rBottom <= bBottom;
 	}
 
 	void MoveDown()
