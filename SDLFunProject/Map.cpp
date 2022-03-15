@@ -139,7 +139,7 @@ void Map::Spam(const Status& status)
 {
     if (status != Status::Normal)
     {
-        std::uniform_int_distribution<int> column(1, 3);
+        std::uniform_int_distribution<int> column(0, 3);
         int pos = column(rng);
 
         Status s = Status::Normal;
