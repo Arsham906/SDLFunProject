@@ -1,6 +1,6 @@
 #include "Map.h"
 
-Map::Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows)
+Map::Map(Graphics& gfx, std::random_device& rd, const std::vector<const char*> filenames, int peaceRows)
     :
     gfx(gfx),
     filenames(filenames),
@@ -14,7 +14,7 @@ Map::Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows)
     {
         textures[i] = gfx.LoadTexture(filenames[i]);
     }
-    textures[2] = NULL;
+    //textures[2] = NULL;
 
     chances[(int)Status::Normal] = 5;
     chances[(int)Status::Obstacle] = 2.5;
@@ -95,7 +95,7 @@ void Map::Draw() const
         // and here's where I realized I got a long way ahead
         rec = bricks[i].GetCurrentRect();
         s = int(statuses[i]);
-
+        if (s <= (int)Status::Obstacle)
         SDL_RenderCopy(gfx.renderer, textures[s], NULL, &rec);
     }
 }

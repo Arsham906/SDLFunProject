@@ -18,7 +18,7 @@ public:
 	};
 
 public:
-	Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows);
+	Map(Graphics& gfx, std::random_device& rd, const std::vector<const char*> filenames, int peaceRows);
 	//Map(const Map& map);
 	~Map();
 
@@ -29,6 +29,7 @@ public:
 	ScreenBrick InWichBrick(int x, int y, int width, int height);
 	bool IsInBrick() const { return inBrick; };
 	bool IsInMap() const { return inMap; };
+	std::vector<SDL_Texture*> GetTextures() const { return textures; };
 
 private:
 	void Spam(const Status& status);
@@ -37,8 +38,7 @@ private:
 private:
 	Graphics& gfx;
 	std::vector<const char*> filenames;
-	std::vector<SDL_Texture*> textures{ 3 };
-	std::random_device rd;
+	std::vector<SDL_Texture*> textures{ 2 };
 	std::mt19937 rng;
 	Status status = Status::Normal;
 	std::vector<ScreenBrick> bricks;

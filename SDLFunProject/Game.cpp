@@ -1,14 +1,19 @@
 #include "Game.h"
 #include <iostream>
+#include <fstream>
 
 Game::Game(Graphics& gfx)
 	:
 	gfx(gfx),
-	mp(gfx, std::vector{ "image/rect.png", "image/obstacle7.png" }, 10),
-	ball(gfx, "image/ball.png")
+	mp(gfx, rd, std::vector{ "image/rect.png", "image/obstacle7.png" }, 10),
+	ball(gfx, "image/ball.png"),
+	rng(rd())
 {
+	SetColorMod();
 	LoadeMusic();
 	Mix_PlayMusic(music, 0);
+	ballTexture = ball.GetTex();
+	mapTextures = mp.GetTextures();
 }
 
 Game::~Game()
@@ -77,12 +82,17 @@ void Game::Update()
 	{
 		if (ft >= dt)
 		{
-			++frameCounter;
+			++scoreperiodCounter;
 			ft = 0;
 			mp.Update();
-			// sw.Update();
-			// sw1.Update();
-			// sw2.Update();
+
+			if (scoreperiodCounter >= scoreperiod)
+			{
+				scoreperiodCounter = 0;
+				++scoreCounter;
+				std::cerr << "Score: " << scoreCounter << std::endl;
+				++colormodeperiodcounter;
+			}
 		}
 		else
 		{
@@ -92,7 +102,15 @@ void Game::Update()
 			{
 				speedingperiodCounter = 0;
 				++frameTimeSpeed;
+				modulateColor = true;
 			}
+		}
+		++frameCounter;
+
+		if (colormodeperiodcounter >= colormodeperiod)
+		{
+			colormodeperiodcounter = 0;
+			SetColorMod();
 		}
 
 		ball.DoVerticalLimit();
@@ -106,9 +124,24 @@ void Game::Update()
 	}
 	else
 	{
+		std::ofstream out("Score.txt");
+		out << scoreCounter;
 		Mix_HaltMusic();
 	}
 	ball.Update(mp);
+}
+
+void Game::SetColorMod()
+{
+	std::uniform_int_distribution<int> r(0, 255);
+	std::uniform_int_distribution<int> g(0, 255);
+	std::uniform_int_distribution<int> b(0, 255);
+
+	Uint8 red = r(rng);
+	Uint8 green = g(rng);
+	Uint8 blue = b(rng);
+
+	colorMod = Color(red, green, blue, 0xff);
 }
 
 void Game::Render()
@@ -126,6 +159,14 @@ void Game::Render()
 	// sw.Draw();
 	// sw1.Draw();
 	// sw2.Draw();
+	if (modulateColor)
+	{
+		for (const auto& e : mapTextures)
+		{
+			SDL_SetTextureColorMod(e, colorMod.r, colorMod.g, colorMod.b);
+		}
+		SDL_SetTextureColorMod(ballTexture, colorMod.r, colorMod.g, colorMod.b);
+	}
 	mp.Draw();
 	ball.Draw();
 	SDL_RenderPresent(gfx.renderer);

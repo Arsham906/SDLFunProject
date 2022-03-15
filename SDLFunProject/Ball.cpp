@@ -86,12 +86,12 @@ void Ball::DoMapCollision(Map& map)
 	if (map.IsInBrick())
 	{
 		status = map.StatusOf(temp.row, temp.column);
-		if (status == Map::Status::Empty)
-			std::cerr << "empty, column:" << temp.column << "row: " << temp.row << "\n";
-		else if (status == Map::Status::Obstacle)
-			std::cerr << "obstacle, column:" << temp.column << "row: " << temp.row << "\n";
-		else
-			std::cerr << "normal, column:" << temp.column << "row: " << temp.row << "\n";
+		// if (status == Map::Status::Empty)
+		// 	std::cerr << "empty, column:" << temp.column << "row: " << temp.row << "\n";
+		// else if (status == Map::Status::Obstacle)
+		// 	std::cerr << "obstacle, column:" << temp.column << "row: " << temp.row << "\n";
+		// else
+		// 	std::cerr << "normal, column:" << temp.column << "row: " << temp.row << "\n";
 		lastColumn = temp.column;
 		lastRow = temp.row;
 	}
