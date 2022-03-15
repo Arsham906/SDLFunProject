@@ -26,6 +26,7 @@ public:
 	Status StatusOf(int row, int column) const;
 	ScreenBrick InWichBrick(int x, int y, int width, int height);
 	bool IsInBrick() const { return inBrick; };
+	bool IsInMap() const { return inMap; };
 
 private:
 	void Spam(const Status& status);
@@ -43,4 +44,5 @@ private:
 	int peaceRows;
 	float* chances = new float[(int)Status::Count];
 	bool inBrick = false;
+	bool inMap = true;
 };

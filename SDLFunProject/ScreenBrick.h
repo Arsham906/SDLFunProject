@@ -42,8 +42,11 @@ public:
 
 	bool IsInBrickCenter(int x, int y, int width, int height) const
 	{
-		const int posX = (rec.w - width) / 2;
-		const int posY = (rec.h - height) / 2;
+		int posX = (rec.w - width) / 2;
+		int posY = (rec.h - height) / 2;
+		
+		width == 0 ? posX = 0 : posX *= 1;
+		height == 0 ? posY = 0 : posY *= 1;
 
 		const int top = rec.y + posY;
 		const int bottom = rec.y + rec.h - posY;

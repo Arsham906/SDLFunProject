@@ -116,7 +116,8 @@ ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
 {
     if (bricks.size() > 30)
     {
-        int result = false;
+        bool result = false;
+        short inNBricks = 0;
         for (int i = 0; i < 9; ++i)
         {
             result = bricks[i].IsInBrickCenter(x, y, width, height);
@@ -125,7 +126,10 @@ ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
                 inBrick = true;
                 return bricks[i];
             }
+            else 
+                inNBricks += bricks[i].IsInBrickCenter(x, y, 0, 0);
         }
+        inNBricks >= 1 ? inMap = true : inMap = false;
     }
     inBrick = false;
     return NULL;

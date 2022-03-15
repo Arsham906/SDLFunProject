@@ -62,6 +62,10 @@ void Ball::DoMapCollision(Map& map)
 		else
 			std::cerr << "normal, column:" << temp.column << "row: " << temp.row << "\n";
 	}
+	else if (!map.IsInMap())
+	{
+		alive = false;
+	}
 }
 
 void Ball::Update(Map& map)
