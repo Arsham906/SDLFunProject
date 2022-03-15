@@ -13,8 +13,6 @@ int main(int argc, char** argv)
 		SDL_WINDOW_SHOWN|SDL_WINDOW_RESIZABLE, SDL_RENDERER_ACCELERATED, IMG_INIT_PNG);
 	game = new Game(*gfx);
 
-	game->LoadeMedei();
-
 	SDL_Event event;
 	// SDL_SetRenderDrawColor(gfx->renderer, 0xff, 0xff, 0xff, 0xff);
 	// SDL_RenderClear(gfx->renderer);

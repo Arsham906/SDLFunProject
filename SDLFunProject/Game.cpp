@@ -4,22 +4,30 @@
 Game::Game(Graphics& gfx)
 	:
 	gfx(gfx),
-	mp(gfx, std::vector{ "image/rect.png", "image/obstacle2.png" }, 10),
+	mp(gfx, std::vector{ "image/rect.png", "image/obstacle7.png" }, 10),
 	ball(gfx, "image/ball.png")
 {
+	LoadeMusic();
+	Mix_PlayMusic(music, 0);
 }
 
 Game::~Game()
 {
+	Mix_FreeMusic(music);
+	music = nullptr;
 }
 
-bool Game::LoadeMedei()
+bool Game::LoadeMusic()
 {
-	if (!ball.Load("image/ball.png"))
+	//Load music
+	music = Mix_LoadMUS(musicContainer[musicCunt].c_str());
+	if (music == NULL)
 	{
-		std::cerr << "Failed to load ball.png\n";
+		std::cerr << "Flailed to load: " << musicContainer[musicCunt].c_str() << "; " << Mix_GetError();
 		return false;
 	}
+	++musicCunt;
+
 	return true;
 }
 
@@ -32,6 +40,31 @@ void Game::PollEvents(const SDL_Event& event)
 		break;
 	case SDL_KEYDOWN:
 		ball.PollEvents(event);
+		switch (event.key.keysym.sym)
+		{
+		case SDLK_9:
+			if (Mix_PlayingMusic() == 0)
+			{
+				Mix_PlayMusic(music, 1);
+			}
+			else
+			{
+				if (Mix_PausedMusic() == 1)
+				{
+					Mix_ResumeMusic();
+				}
+				else
+				{
+					Mix_PauseMusic();
+				}
+			}
+			break;
+
+		case SDLK_0:
+			Mix_HaltMusic();
+			break;
+		}
+		break;
 	
 	default:
 		break;
@@ -58,6 +91,15 @@ void Game::Update()
 
 		ball.Update(mp);
 		ball.DoVerticalLimit();
+		if (Mix_PlayingMusic() == 0)
+		{
+			LoadeMusic();
+			Mix_PlayMusic(music, 0);
+		}
+	}
+	else
+	{
+		Mix_HaltMusic();
 	}
 }
 

@@ -27,6 +27,7 @@ Graphics::~Graphics()
 	window = nullptr;
 	renderer = nullptr;
 
+	Mix_Quit();
 	IMG_Quit();
 	SDL_Quit();
 }
@@ -77,7 +78,7 @@ bool Graphics::DrawRect(const SDL_Rect& filledRect, Color& filleC, const SDL_Rec
 
 bool Graphics::Init()
 {
-	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_EVENTS))
+	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_EVENTS|SDL_INIT_AUDIO))
 	{
 		std::cerr << "Failed to initialize subsystems\n";
 		return false;
@@ -99,6 +100,7 @@ bool Graphics::Init()
 	}
 	std::cerr << "Window created\n";
 
+	//Initialize SDL_renderer
 	renderer = SDL_CreateRenderer(window, -1, rendererFlags);
 	if (renderer == nullptr)
 	{
@@ -107,12 +109,21 @@ bool Graphics::Init()
 	}
 	std::cerr << "Renderer created\n";
 
+	//Initialize SDL_image
 	if (!(IMG_Init(imgFlags) & imgFlags))
 	{
 		std::cerr << "Failed to initialize SDL_image\n";
 		return false;
 	}
 	std::cerr << "SDL_image initialized\n";
+
+	//Initialize SDL_mixer
+	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048))
+	{
+		std::cerr << "Failed to initialize SDL_mixer\n";
+		return false;
+	}
+	std::cerr << "SDL_mixer initialized\n";
 
 	return true;
 }

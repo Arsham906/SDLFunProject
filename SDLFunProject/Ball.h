@@ -23,6 +23,8 @@ public:
 
 private:
 	Graphics& gfx;
+	Mix_Chunk* oChunk;
+	Mix_Chunk* fChunk;
 	SDL_Texture* ball;
 	ScreenBrick brick;
 	Map::Status status = Map::Status::Normal;

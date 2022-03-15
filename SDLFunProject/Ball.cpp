@@ -24,9 +24,24 @@ bool Ball::Load(const char* filename)
 
 	if (!ball)
 	{
-		std::cerr << "Failed to load ball.png\n";
+		std::cerr << "Failed to load ball.png\n" << IMG_GetError();
 		return false;
 	}
+
+	oChunk = Mix_LoadWAV("SoundFX/fart2.wav");
+	if (oChunk == NULL)
+	{
+		std::cerr << "Failed to load fart2.wav\n" << Mix_GetError();
+		return false;
+	}
+
+	fChunk = Mix_LoadWAV("SoundFX/fart1.wav");
+	if (fChunk == NULL)
+	{
+		std::cerr << "Failed to load fart1.wav\n" << Mix_GetError();
+		return false;
+	}
+
 	return true;
 }
 
@@ -64,6 +79,7 @@ void Ball::DoMapCollision(Map& map)
 	}
 	else if (!map.IsInMap())
 	{
+		status = Map::Status::Empty;
 		alive = false;
 	}
 }
@@ -75,6 +91,12 @@ void Ball::Update(Map& map)
 	{
 		alive = false;
 	}
+
+	if (status == Map::Status::Empty)
+		Mix_PlayChannel(-1, fChunk, 0);
+	else if (status == Map::Status::Obstacle)
+		Mix_PlayChannel(-1, oChunk, 0);
+
 	x += vel.first * speed;
 	y += vel.second * speed;
 	// I might need to cahnge the ball brick's row & column but now it's fine
