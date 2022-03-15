@@ -7,7 +7,7 @@
 
 class Map
 {
-private:
+public:
 	enum class Status
 	{
 		Normal,
@@ -18,10 +18,14 @@ private:
 
 public:
 	Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows);
+	//Map(const Map& map);
 	~Map();
 
 	void Update();
 	void Draw() const;
+	Status StatusOf(int row, int column) const;
+	ScreenBrick InWichBrick(int x, int y, int width, int height);
+	bool IsInBrick() const { return inBrick; };
 
 private:
 	void Spam(const Status& status);
@@ -29,6 +33,7 @@ private:
 
 private:
 	Graphics& gfx;
+	std::vector<const char*> filenames;
 	std::vector<SDL_Texture*> textures{ 3 };
 	std::random_device rd;
 	std::mt19937 rng;
@@ -37,4 +42,5 @@ private:
 	std::vector<Status> statuses;
 	int peaceRows;
 	float* chances = new float[(int)Status::Count];
+	bool inBrick = false;
 };

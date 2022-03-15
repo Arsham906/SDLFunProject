@@ -3,16 +3,18 @@
 #include "Graphics.h"
 #include <vector>
 #include "ScreenBrick.h"
+#include "Map.h"
 
 class Ball
 {
 public:
-	Ball(Graphics& gfx);
+	Ball(Graphics& gfx, const char* filename);
 	~Ball();
 	
 	bool Load(const char* filename);
 	void DoVerticalLimit();
-	void Update();
+	void DoMapCollision(Map& map);
+	void Update(Map& map);
 	void PollEvents(const SDL_Event& event);
 	void Draw() const;
 	SDL_Rect GetRect() const;
@@ -23,7 +25,9 @@ private:
 	Graphics& gfx;
 	SDL_Texture* ball;
 	ScreenBrick brick;
+	Map::Status status = Map::Status::Normal;
 	bool alive = true;
+	bool texIsLoaded = true;
 	static constexpr int row = 11;
 	int width;
 	int height;

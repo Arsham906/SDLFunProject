@@ -3,9 +3,13 @@
 Map::Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows)
     :
     gfx(gfx),
+    filenames(filenames),
     peaceRows(peaceRows),
     rng(rd())
 {
+    inBrick = false;
+    status = Status::Normal;
+
     for (int i = 0; i < 2; ++i)
     {
         textures[i] = gfx.LoadTexture(filenames[i]);
@@ -16,6 +20,32 @@ Map::Map(Graphics& gfx, const std::vector<const char*> filenames, int peaceRows)
     chances[(int)Status::Obstacle] = 2.5;
     chances[(int)Status::Empty] = 2.5;
 }
+
+// Map::Map(const Map& map)
+//     :
+//     gfx(map.gfx),
+//     filenames(map.filenames),
+//     peaceRows(map.peaceRows),
+//     rng(rd()),
+//     status(map.status),
+//     inBrick(map.inBrick)
+// {
+//     for (int i = 0; i < 2; ++i)
+//     {
+//         textures[i] = map.gfx.LoadTexture(map.filenames[i]);
+//     }
+//     textures[2] = NULL;
+// 
+//     for (int i = 0; i < bricks.size(); ++i)
+//     {
+//         bricks.emplace_back(map.bricks[i]);
+//         statuses.push_back(map.statuses[i]);
+//     }
+// 
+//     chances[(int)Status::Normal] = 5;
+//     chances[(int)Status::Obstacle] = 2.5;
+//     chances[(int)Status::Empty] = 2.5;
+// }
 
 Map::~Map()
 {
@@ -68,6 +98,37 @@ void Map::Draw() const
 
         SDL_RenderCopy(gfx.renderer, textures[s], NULL, &rec);
     }
+}
+
+Map::Status Map::StatusOf(int row, int column) const
+{
+    row = ((int)statuses.size()/3 - 1) - (row - 1);
+    --column;
+
+    if (statuses.size() > row * 3 + column)
+    {
+        return statuses[row * 3 + column];
+    }
+    return Status::Normal;
+}
+
+ScreenBrick Map::InWichBrick(int x, int y, int width, int height)
+{
+    if (bricks.size() > 30)
+    {
+        int result = false;
+        for (int i = 0; i < 9; ++i)
+        {
+            result = bricks[i].IsInBrickCenter(x, y, width, height);
+            if (result)
+            {
+                inBrick = true;
+                return bricks[i];
+            }
+        }
+    }
+    inBrick = false;
+    return NULL;
 }
 
 void Map::Spam(const Status& status)

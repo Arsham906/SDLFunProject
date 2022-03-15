@@ -4,7 +4,8 @@
 Game::Game(Graphics& gfx)
 	:
 	gfx(gfx),
-	ball(gfx)
+	mp(gfx, std::vector{ "image/rect.png", "image/obstacle2.png" }, 10),
+	ball(gfx, "image/ball.png")
 {
 }
 
@@ -39,22 +40,25 @@ void Game::PollEvents(const SDL_Event& event)
 
 void Game::Update()
 {
-	if (ft >= dt)
+	if (ball.IsAlive())
 	{
-		++frameCounter;
-		ft = 0;
-		mp.Update();
-		// sw.Update();
-		// sw1.Update();
-		// sw2.Update();
-	}
-	else
-	{
-		ft += frameTimeSpeed;
-	}
+		if (ft >= dt)
+		{
+			++frameCounter;
+			ft = 0;
+			mp.Update();
+			// sw.Update();
+			// sw1.Update();
+			// sw2.Update();
+		}
+		else
+		{
+			ft += frameTimeSpeed;
+		}
 
-	ball.Update();
-	ball.DoVerticalLimit();
+		ball.Update(mp);
+		ball.DoVerticalLimit();
+	}
 }
 
 void Game::Render()

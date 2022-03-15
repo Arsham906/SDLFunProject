@@ -1,6 +1,7 @@
 #include "Ball.h"
+#include <iostream>
 
-Ball::Ball(Graphics& gfx)
+Ball::Ball(Graphics& gfx, const char* filename)
 	:
 	gfx(gfx),
 	brick(2, row),
@@ -9,6 +10,7 @@ Ball::Ball(Graphics& gfx)
 	width(brick.GetCurrentRect().w - 20),
 	height(brick.GetCurrentRect().h - 20)
 {
+	texIsLoaded = Load(filename);
 }
 
 Ball::~Ball()
@@ -19,7 +21,13 @@ Ball::~Ball()
 bool Ball::Load(const char* filename)
 {
 	ball = gfx.LoadTexture(filename);
-	return ball;
+
+	if (!ball)
+	{
+		std::cerr << "Failed to load ball.png\n";
+		return false;
+	}
+	return true;
 }
 
 void Ball::DoVerticalLimit()
@@ -36,10 +44,39 @@ void Ball::DoVerticalLimit()
 	}
 }
 
-void Ball::Update()
+void Ball::DoMapCollision(Map& map)
 {
+	const int cx = x + width / 2;
+	const int cy = y + height / 2;
+	const int cWidth = 50;
+	const int cHeight = 50;
+	ScreenBrick temp;
+	temp = map.InWichBrick(cx, cy, cWidth, cHeight);
+	if (map.IsInBrick())
+	{
+		status = map.StatusOf(temp.row, temp.column);
+		if (status == Map::Status::Empty)
+			std::cerr << "empty, column:" << temp.column << "row: " << temp.row << "\n";
+		else if (status == Map::Status::Obstacle)
+			std::cerr << "obstacle, column:" << temp.column << "row: " << temp.row << "\n";
+		else
+			std::cerr << "normal, column:" << temp.column << "row: " << temp.row << "\n";
+	}
+}
+
+void Ball::Update(Map& map)
+{
+	DoMapCollision(map);
+	if (status != Map::Status::Normal)
+	{
+		alive = false;
+	}
 	x += vel.first * speed;
 	y += vel.second * speed;
+	// I might need to cahnge the ball brick's row & column but now it's fine
+	// by the way this method does not work. try harder...
+	//brick.row += vel.second;
+	//brick.column += vel.first;
 }
 
 void Ball::PollEvents(const SDL_Event& event)

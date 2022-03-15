@@ -5,12 +5,17 @@
 class ScreenBrick
 {
 public:
+	ScreenBrick() = default;
 	ScreenBrick(int column)
+		:
+		column(column)
 	{
 		padding = GetPadding(column);
 		rec = GetRect(padding);
 	}
 	ScreenBrick(int column, int row)
+		:
+		row(row)
 	{
 		*this = GetBrickAt(column, row);
 	}
@@ -35,12 +40,35 @@ public:
 		return false;
 	}
 
+	bool IsInBrickCenter(int x, int y, int width, int height) const
+	{
+		const int posX = (rec.w - width) / 2;
+		const int posY = (rec.h - height) / 2;
+
+		const int top = rec.y + posY;
+		const int bottom = rec.y + rec.h - posY;
+		const int left = rec.x + posX;
+		const int right = rec.x + rec.w - posX;
+
+		// if (x > left && x < right &&
+		// 	y > top && y < bottom)
+		// {
+		// 	in_row = row;
+		// 	in_column = column;			
+		// 	return true;
+		// }
+		bool result = x > left && x < right&&
+			y > top && y < bottom;
+		return result;
+	}
+
 	void MoveDown()
 	{
 		rec.y += rec.h;
 		rec.x -= deltaSize * padding / 2 - adjustVal;
 		rec.w += deltaSize;
 		rec.h += deltaSize;
+		++row;
 	}
 	void MoveUp()
 	{
@@ -48,6 +76,7 @@ public:
 		rec.x += deltaSize * padding / 2 - adjustVal;
 		rec.w -= deltaSize;
 		rec.h -= deltaSize;
+		--row;
 	}
 
 	void operator++()
@@ -86,6 +115,8 @@ public:
 	// 10 rows visible
 	static constexpr int nRows = 50;
 	static constexpr int deltaSize = (lastRowSize - firstRowSize) / nRows;
+	int column = 0;
+	int row = 0;
 
 private:
 	SDL_Rect rec;
