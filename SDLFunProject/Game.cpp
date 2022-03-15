@@ -87,6 +87,12 @@ void Game::Update()
 		else
 		{
 			ft += frameTimeSpeed;
+			++speedingperiodCounter;
+			if (speedingperiodCounter >= speedingperiod)
+			{
+				speedingperiodCounter = 0;
+				++frameTimeSpeed;
+			}
 		}
 
 		ball.Update(mp);

@@ -27,10 +27,12 @@ private:
 	// ScreenWrapper sw1 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 2};
 	// ScreenWrapper sw2 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 3};
 	static constexpr int dt = 10;
-	static constexpr int frameTimeSpeed = 1;
 	int ft = 0;
 	int frameCounter = 0;
-	std::vector<std::string> musicContainer = { 
-		"music/0.mp3", "music/1.mp3", "music/2.mp3" , "music/3.mp3" , "music/4.mp3" , "music/5.mp3" };
+	static constexpr int speedingperiod = 10000;
+	int speedingperiodCounter = 0;
+	int frameTimeSpeed = 1;
+	std::vector<std::string> musicContainer = {
+		"music/0.mp3", "music/1.mp3", "music/2.mp3" , "music/3.mp3" , "music/4.mp3"};
 	short musicCunt = 0;
 };
