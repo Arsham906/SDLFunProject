@@ -28,7 +28,7 @@ private:
 	Mix_Music* music;
 	std::vector<SDL_Texture*> mapTextures;
 	SDL_Texture* ballTexture;
-	Color colorMod = Colors::Blue;
+	Color colorMod = Colors::LightGrayishGreen;
 	bool closed = false;
 	// ScreenWrapper sw = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 1};
 	// ScreenWrapper sw1 = {gfx, gfx.LoadTexture("image/rect.png"), 10, 500, 50, 2};

@@ -22,9 +22,9 @@ int main(int argc, char** argv)
 	int startFrame;
 	int deltaTime;
 
-	std::cout << "Press space, to zero the relative speed to the map";
-	std::cout << "Press 9, to pause the music";
-	std::cout << "Press 0, to change the music";
+	std::cout << "Press space, to zero the relative speed to the map\n";
+	std::cout << "Press 9, to pause the music\n";
+	std::cout << "Press 0, to change the music\n";
 
 	while (!game->IsClosed())
 	{

@@ -9,7 +9,7 @@ Game::Game(Graphics& gfx)
 	ball(gfx, "image/ball.png"),
 	rng(rd())
 {
-	SetColorMod();
+	// SetColorMod();
 	LoadeMusic();
 	Mix_PlayMusic(music, 0);
 	ballTexture = ball.GetTex();
@@ -103,15 +103,15 @@ void Game::Update()
 			{
 				speedingperiodCounter = 0;
 				++frameTimeSpeed;
-				modulateColor = true;
 			}
 		}
 		++frameCounter;
 
-		if (colormodeperiodcounter >= colormodeperiod)
+		if (colormodeperiodcounter == colormodeperiod)
 		{
 			colormodeperiodcounter = 0;
 			SetColorMod();
+			modulateColor = true;
 		}
 
 		ball.DoVerticalLimit();
@@ -134,13 +134,18 @@ void Game::Update()
 
 void Game::SetColorMod()
 {
-	std::uniform_int_distribution<int> r(0, 255);
-	std::uniform_int_distribution<int> g(0, 255);
-	std::uniform_int_distribution<int> b(0, 255);
+	std::uniform_int_distribution<int> cDst(0, 255);
 
-	Uint8 red = r(rng);
-	Uint8 green = g(rng);
-	Uint8 blue = b(rng);
+	Uint8 red;
+	Uint8 green;
+	Uint8 blue;
+
+	do
+	{
+		red = cDst(rng);
+		green = cDst(rng);
+		blue = cDst(rng);
+	} while (red + green + blue >= 128 * 3);
 
 	colorMod = Color(red, green, blue, 0xff);
 }
@@ -167,6 +172,7 @@ void Game::Render()
 			SDL_SetTextureColorMod(e, colorMod.r, colorMod.g, colorMod.b);
 		}
 		SDL_SetTextureColorMod(ballTexture, colorMod.r, colorMod.g, colorMod.b);
+		modulateColor = false;
 	}
 	mp.Draw();
 	ball.Draw();
