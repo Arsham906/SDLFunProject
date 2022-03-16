@@ -31,7 +31,8 @@ bool Game::LoadeMusic()
 		std::cerr << "Flailed to load: " << musicContainer[musicCunt].c_str() << "; " << Mix_GetError();
 		return false;
 	}
-	++musicCunt;
+
+	musicCunt == musicContainer.size() - 1 ? musicCunt = 0 : ++musicCunt;
 
 	return true;
 }

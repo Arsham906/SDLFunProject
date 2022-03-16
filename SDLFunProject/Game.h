@@ -45,7 +45,7 @@ private:
 	int colormodeperiod = 10;
 	int colormodeperiodcounter = 0;
 	std::vector<std::string> musicContainer = {
-		"music/0.mp3", "music/1.mp3", "music/2.mp3" , "music/3.mp3" , "music/4.mp3"};
+		"music/0.mp3", "music/1.mp3", "music/2.mp3" , "music/3.mp3"};
 	short musicCunt = 0;
 	bool modulateColor = false;
 };
