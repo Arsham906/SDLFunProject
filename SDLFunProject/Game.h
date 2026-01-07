@@ -42,7 +42,7 @@ private:
 	static constexpr int scoreperiod = 11;
 	int scoreperiodCounter = 0;
 	int scoreCounter = 0;
-	int colormodeperiod = 10;
+	int colormodeperiod = 2;
 	int colormodeperiodcounter = 0;
 	std::vector<std::string> musicContainer = {
 		"music/0.mp3", "music/1.mp3", "music/2.mp3" , "music/3.mp3"};

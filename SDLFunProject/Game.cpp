@@ -145,7 +145,7 @@ void Game::SetColorMod()
 		red = cDst(rng);
 		green = cDst(rng);
 		blue = cDst(rng);
-	} while (red + green + blue >= 128 * 3);
+	} while (red + green + blue >= 256);
 
 	colorMod = Color(red, green, blue, 0xff);
 }
